@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just for You</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(120deg, #fdeff9, #ec38bc, #7303c0);
+        background-size: 400% 400%;
+        animation: bg 10s ease infinite;
+    }
+
+    @keyframes bg {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .card {
+        background: rgba(255,255,255,0.9);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        width: 330px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        animation: float 3s ease-in-out infinite;
+        transition: 0.5s;
+    }
+
+    @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .flower {
+        font-size: 60px;
+        transition: 0.5s;
+    }
+
+    h1 {
+        color: #2c003e;
+        margin: 15px 0;
+        transition: 0.5s;
+    }
+
+    p {
+        color: #3b004f;
+        font-size: 15px;
+        line-height: 1.6;
+        transition: 0.5s;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 25px;
+        background: #7303c0;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ec38bc;
+        transform: scale(1.05);
+    }
+
+    .hidden {
+        display: none;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #7303c0;
+        animation: fade 1.5s ease forwards;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="flower">🌸</div>
+    <h1>Hello!</h1>
+
+    <p id="text">
+        Some people make places brighter without trying.<br>
+        This is just a small way of saying — you’re one of them.
+    </p>
+
+    <button onclick="magic()">Click Me</button>
+
+    <div class="hidden" id="extra">
+        Just thought you should know 😊
+    </div>
+</div>
+
+<script>
+function magic() {
+    document.querySelector(".flower").innerHTML = "🌷🌸🌷";
+    document.querySelector("h1").innerText = "This is for You";
+    document.querySelector("#text").innerHTML =
+        "Some people don’t even realize<br>how effortlessly special they are.<br><br>Stay amazing ✨";
+
+    document.querySelector(".card").style.boxShadow =
+        "0 0 45px rgba(236,56,188,0.9)";
+
+    document.getElementById("extra").style.display = "block";
+}
+</script>
+
+</body>
+</html>
